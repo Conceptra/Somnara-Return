@@ -1,0 +1,99 @@
+{
+  "version": 2,
+  "id": "after_hours",
+  "name": "After Hours",
+  "generation": "pass-a-v2-1",
+  "revision": 1,
+  "packs": [
+    {
+      "id": "chalk",
+      "boundary": "fluid",
+      "scale": 24,
+      "threshold": 0.22,
+      "axes": {
+        "contact": 0.9,
+        "stillness": 0.85,
+        "residue": 0.97,
+        "perception": 0.65,
+        "delay": 0.7,
+        "light": 0.18,
+        "hum": 0.21,
+        "wear": 0.8
+      }
+    },
+    {
+      "id": "undertone",
+      "boundary": "fluid",
+      "scale": 31,
+      "threshold": 0.26,
+      "axes": {
+        "contact": 0.6,
+        "stillness": 0.85,
+        "residue": 0.5,
+        "perception": 0.86,
+        "delay": 0.7,
+        "light": 0.18,
+        "hum": 0.21,
+        "wear": 0.4
+      }
+    },
+    {
+      "id": "drain",
+      "boundary": "fluid",
+      "scale": 17,
+      "threshold": 0.22,
+      "axes": {
+        "contact": 0.34,
+        "stillness": 0.85,
+        "residue": 0.18,
+        "perception": 0.4,
+        "delay": 0.7,
+        "light": 0.18,
+        "hum": 0.21,
+        "wear": 0.1
+      }
+    },
+    {
+      "id": "concrete",
+      "boundary": "hard",
+      "scale": 28,
+      "threshold": 0.64,
+      "axes": {
+        "contact": 0.32,
+        "stillness": 0.85,
+        "residue": 0.8,
+        "perception": 0.38,
+        "delay": 0.7,
+        "light": 0.18,
+        "hum": 0.21,
+        "wear": 0.05
+      }
+    }
+  ],
+  "links": [
+    {
+      "a": "chalk",
+      "b": "undertone",
+      "gain": [
+        0.8,
+        0.64
+      ]
+    },
+    {
+      "a": "chalk",
+      "b": "drain",
+      "gain": [
+        -0.91,
+        0.88
+      ]
+    },
+    {
+      "a": "undertone",
+      "b": "drain",
+      "gain": [
+        0.45,
+        0
+      ]
+    }
+  ]
+}

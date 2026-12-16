@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://s13jjbh6flct"]
+
+[ext_resource type="Script" uid="uid://66avcj3yjr1i" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/DenRoom.tscn" id="2_den"]
+[ext_resource type="Script" uid="uid://8va2dkrcck5o" path="res://scripts/field_streamer.gd" id="3_streamer"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="4_player"]
+[ext_resource type="Script" uid="uid://lkfhq2fq3idy" path="res://scripts/room_audio.gd" id="5_audio"]
+[ext_resource type="Script" uid="uid://bf3a2ssiqj7dw" path="res://scripts/notebook_ui.gd" id="6_ui"]
+[ext_resource type="Shader" uid="uid://brqv4a6easjxb" path="res://assets/shaders/photo_finish.gdshader" id="7_photo"]
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 1
+background_color = Color(0.02, 0.02, 0.016, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.46, 0.42, 0.3, 1)
+ambient_light_energy = 0.16
+tonemap_mode = 4
+tonemap_exposure = 0.92
+tonemap_agx_white = 14.0
+tonemap_agx_contrast = 1.22
+ssao_enabled = true
+ssao_radius = 0.65
+ssao_intensity = 1.45
+ssao_power = 1.45
+ssao_light_affect = 0.15
+ssil_enabled = false
+ssil_radius = 4.5
+ssil_intensity = 1.2
+ssil_normal_rejection = 0.85
+sdfgi_enabled = false
+sdfgi_use_occlusion = true
+sdfgi_bounce_feedback = 0.58
+sdfgi_energy = 0.92
+glow_enabled = true
+glow_intensity = 0.42
+glow_strength = 0.8
+glow_bloom = 0.1
+glow_hdr_threshold = 1.15
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.02, 0.02, 0.016, 1)
+fog_light_energy = 0.0
+fog_density = 1.0
+fog_depth_curve = 1.25
+fog_depth_begin = 11.0
+fog_depth_end = 35.0
+volumetric_fog_enabled = false
+volumetric_fog_density = 0.008
+volumetric_fog_albedo = Color(0.02, 0.02, 0.016, 1)
+volumetric_fog_emission_energy = 0.0
+volumetric_fog_gi_inject = 0.05
+volumetric_fog_length = 38.0
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_1"]
+exposure_multiplier = 0.86
+auto_exposure_enabled = true
+auto_exposure_scale = 0.28
+auto_exposure_speed = 0.8
+auto_exposure_min_sensitivity = 95.0
+auto_exposure_max_sensitivity = 125.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_photo"]
+shader = ExtResource("7_photo")
+shader_parameter/grain_amount = 0.032
+shader_parameter/vignette_amount = 0.34
+shader_parameter/ca_strength = 0.0028
+shader_parameter/contrast_boost = 0.08
+shader_parameter/motion_vel = Vector2(0, 0)
+shader_parameter/effect_enabled = true
+
+[node name="Main" type="Node3D" unique_id=2053046739]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=454790362]
+environment = SubResource("Environment_1")
+camera_attributes = SubResource("CameraAttributesPractical_1")
+
+[node name="DenReflectionProbe" type="ReflectionProbe" parent="." unique_id=1615095202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+size = Vector3(7, 3.8, 7)
+interior = true
+
+[node name="ThresholdReflectionProbe" type="ReflectionProbe" parent="." unique_id=1570463262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, -10)
+size = Vector3(24, 3.8, 20)
+interior = true
+
+[node name="DenRoom" parent="." unique_id=2053346030 instance=ExtResource("2_den")]
+
+[node name="FieldStreamer" type="Node3D" parent="." unique_id=279920124]
+script = ExtResource("3_streamer")
+
+[node name="Player" parent="." unique_id=2070154499 instance=ExtResource("4_player")]
+
+[node name="RoomAudio" type="Node" parent="." unique_id=1437362863]
+script = ExtResource("5_audio")
+
+[node name="PostFinishLayer" type="CanvasLayer" parent="." unique_id=1986548520]
+
+[node name="PhotoFinishRect" type="ColorRect" parent="PostFinishLayer" unique_id=142745166]
+material = SubResource("ShaderMaterial_photo")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NotebookUI" type="CanvasLayer" parent="." unique_id=1373100230]
+script = ExtResource("6_ui")

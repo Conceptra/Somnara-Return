@@ -1,0 +1,34 @@
+# Godot local state and generated exports
+.godot/
+.import/
+export_credentials.cfg
+*.translation
+*.tmp
+*.exe
+*.pck
+*.zip
+/build/
+/builds/
+/exports/
+
+# Local configuration, saves and test captures
+.env
+.env.*
+*.pem
+*.pfx
+*.key
+*.log
+/return_notebook.txt
+/field_memory/
+/material_pack.cfg
+/den_seating.cfg
+/walk.json
+/frame_times.bin
+/progress.json
+
+# OS and editor state
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
